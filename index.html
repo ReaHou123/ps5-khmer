@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ផ្ទាំងគ្រប់គ្រង PS5 Payload (ភាសាខ្មែរ)</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --card: #131b33;
+      --border: #253257;
+      --text: #eef2ff;
+      --muted: #9aa7cc;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 16px;
+      font-family: "Khmer OS Siemreap", "Noto Sans Khmer", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .wrap { max-width: 680px; margin: 0 auto; }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    h1 { font-size: 1.25rem; margin: 0; }
+    .badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      background: #1e293b;
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .badge.active { color: var(--ok); border-color: rgba(34,197,94,0.4); }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .card h2 {
+      font-size: 1rem;
+      margin: 0 0 12px 0;
+      color: #c7d2fe;
+    }
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+    .row:first-of-type { border-top: none; padding-top: 0; }
+    .label { font-size: 0.95rem; }
+    .hint { font-size: 0.8rem; color: var(--muted); }
+    select, input[type="number"] {
+      background: #0f162b;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+    input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    button {
+      flex: 1;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 16px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: #fff;
+      background: var(--accent);
+    }
+    button:hover { background: var(--accent-hover); }
+    button.secondary { background: #24304f; }
+    button.secondary:hover { background: #2f3f66; }
+    .status {
+      margin-top: 12px;
+      font-size: 0.9rem;
+      min-height: 1.4em;
+      color: var(--ok);
+    }
+    .status.err { color: var(--warn); }
+    .meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      font-size: 0.9rem;
+    }
+    .meta div {
+      background: #0f162b;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+    .meta span { display: block; font-size: 0.78rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="header">
+      <h1>ផ្ទាំងគ្រប់គ្រង PS5 Payload (គំរូ)</h1>
+      <div id="gameBadge" class="badge">កំពុងពិនិត្យ...</div>
+    </div>
+
+    <div class="card">
+      <h2>ស្ថានភាពប្រព័ន្ធ</h2>
+      <div class="meta">
+        <div><span>ហ្គេមកំពុងដំណើរការ (Title ID)</span><strong id="titleId">-</strong></div>
+        <div><span>លេខ Process (PID)</span><strong id="gamePid">0</strong></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>ការកំណត់ក្រាហ្វិក និងដំណើរការ</h2>
+
+      <div class="row">
+        <div>
+          <div class="label">បើកមុខងារ Frame Generation</div>
+          <div class="hint">បើក/បិទ មុខងារបង្កើនភាពរលូន</div>
+        </div>
+        <input type="checkbox" id="frame_gen">
+      </div>
+
+      <div class="row">
+        <div>
+          <div class="label">របៀបដំណើរការ (Mode)</div>
+          <div class="hint">ជ្រើសរើសទម្រង់ដំណើរការ</div>
+        </div>
+        <select id="mode">
+          <option value="0">បិទ (Off)</option>
+          <option value="1">គុណភាព (Quality)</option>
+          <option value="2">តុល្យភាព (Balanced)</option>
+          <option value="3">ល្បឿនលឿន (Performance)</option>
+        </select>
+      </div>
+
+      <div class="row">
+        <div>
+          <div class="label">កម្រិតបង្ហាញ (Resolution %)</div>
+          <div class="hint">អនុវត្តបន្ទាប់ពីបើកហ្គេមឡើងវិញ</div>
+        </div>
+        <select id="res_pct">
+          <option value="100">100% (ដើម)</option>
+          <option value="75">75%</option>
+          <option value="65">65%</option>
+          <option value="60">60% (ណែនាំ)</option>
+          <option value="50">50%</option>
+        </select>
+      </div>
+
+      <div class="row">
+        <div>
+          <div class="label">Motion Blur</div>
+          <div class="hint">ភាពព្រាលពេលមានចលនាលឿន</div>
+        </div>
+        <input type="checkbox" id="motion_blur">
+      </div>
+
+      <div class="row">
+        <div>
+          <div class="label">កម្រិតភាពច្បាស់ (Sharpness)</div>
+          <div class="hint">ចាប់ពី 0 ដល់ 6</div>
+        </div>
+        <input type="number" id="sharpness" min="0" max="6" value="2">
+      </div>
+
+      <div class="row">
+        <div>
+          <div class="label">បិទ Vignette</div>
+          <div class="hint">កាត់បន្ថយស្រមោលងងឹតនៅគែមអេក្រង់</div>
+        </div>
+        <input type="checkbox" id="no_vignette">
+      </div>
+
+      <div class="row">
+        <div>
+          <div class="label">របៀប HDR</div>
+          <div class="hint">ការពារពណ៌ពេលបើក HDR លើ PS5</div>
+        </div>
+        <input type="checkbox" id="hdr_mode">
+      </div>
+
+      <div class="actions">
+        <button id="saveBtn" type="button">រក្សាទុកការកំណត់</button>
+        <button id="reloadBtn" type="button" class="secondary">ផ្ទុកឡើងវិញ</button>
+      </div>
+      <div id="status" class="status"></div>
+    </div>
+  </div>
+
+  <script>
+    const fields = ["frame_gen", "mode", "res_pct", "motion_blur", "sharpness", "no_vignette", "hdr_mode"];
+
+    function setStatus(msg, isErr) {
+      const el = document.getElementById("status");
+      el.textContent = msg;
+      el.className = isErr ? "status err" : "status";
+    }
+
+    async function loadState() {
+      try {
+        const res = await fetch("/api/state");
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+
+        document.getElementById("titleId").textContent = data.title_id || "គ្មានហ្គេម";
+        document.getElementById("gamePid").textContent = data.game_pid || 0;
+        const badge = document.getElementById("gameBadge");
+        if (data.game_pid > 0) {
+          badge.textContent = "កំពុងលេងហ្គេម";
+          badge.className = "badge active";
+        } else {
+          badge.textContent = "កំពុងរង់ចាំហ្គេម";
+          badge.className = "badge";
+        }
+
+        document.getElementById("frame_gen").checked = !!data.frame_gen;
+        document.getElementById("mode").value = String(data.mode ?? 1);
+        document.getElementById("res_pct").value = String(data.res_pct ?? 100);
+        document.getElementById("motion_blur").checked = !!data.motion_blur;
+        document.getElementById("sharpness").value = String(data.sharpness ?? 2);
+        document.getElementById("no_vignette").checked = !!data.no_vignette;
+        document.getElementById("hdr_mode").checked = !!data.hdr_mode;
+      } catch (e) {
+        setStatus("មិនអាចទាញទិន្នន័យបានទេ៖ " + e.message, true);
+      }
+    }
+
+    async function saveConfig() {
+      const params = new URLSearchParams();
+      params.set("frame_gen", document.getElementById("frame_gen").checked ? "1" : "0");
+      params.set("mode", document.getElementById("mode").value);
+      params.set("res_pct", document.getElementById("res_pct").value);
+      params.set("motion_blur", document.getElementById("motion_blur").checked ? "1" : "0");
+      params.set("sharpness", document.getElementById("sharpness").value);
+      params.set("no_vignette", document.getElementById("no_vignette").checked ? "1" : "0");
+      params.set("hdr_mode", document.getElementById("hdr_mode").checked ? "1" : "0");
+
+      try {
+        const res = await fetch("/api/config", {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: params.toString()
+        });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        setStatus("បានរក្សាទុកការកំណត់ដោយជោគជ័យ!", false);
+      } catch (e) {
+        setStatus("រក្សាទុកបរាជ័យ៖ " + e.message, true);
+      }
+    }
+
+    document.getElementById("saveBtn").addEventListener("click", saveConfig);
+    document.getElementById("reloadBtn").addEventListener("click", loadState);
+    loadState();
+    setInterval(loadState, 3000);
+  </script>
+</body>
+</html>
